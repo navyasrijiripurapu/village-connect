@@ -1,3 +1,4 @@
+
 import {
   createFileRoute,
   useNavigate,
@@ -21,6 +22,12 @@ export const Route = createFileRoute("/login")({
 function LoginPage() {
   const navigate = useNavigate();
 
+  // Render backend URL
+  const API_URL = (
+    import.meta.env.VITE_API_URL ||
+    "https://village-connect-4.onrender.com"
+  ).replace(/\/$/, "");
+
   const [loginType, setLoginType] =
     useState<"user" | "admin">("user");
 
@@ -37,13 +44,10 @@ function LoginPage() {
     try {
       setLoading(true);
 
-      // =====================================================
       // ADMIN LOGIN
-      // =====================================================
-
       if (loginType === "admin") {
         const response = await fetch(
-          "http://localhost:5000/api/admin/login",
+          `${API_URL}/api/admin/login`,
           {
             method: "POST",
             headers: {
@@ -66,29 +70,19 @@ function LoginPage() {
           return;
         }
 
-        // Remove normal user login data
         localStorage.removeItem("token");
         localStorage.removeItem(
           "villageConnectProfile"
         );
 
-        // Save admin token
         localStorage.setItem(
           "adminToken",
           data.token
         );
 
-        localStorage.setItem(
-          "loggedIn",
-          "true"
-        );
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("userRole", "admin");
 
-        localStorage.setItem(
-          "userRole",
-          "admin"
-        );
-
-        // Save admin profile
         if (data.admin) {
           localStorage.setItem(
             "villageConnectProfile",
@@ -96,7 +90,6 @@ function LoginPage() {
           );
         }
 
-        // Tell Navbar authentication changed
         window.dispatchEvent(
           new Event("villageConnectAuthChanged")
         );
@@ -110,12 +103,9 @@ function LoginPage() {
         return;
       }
 
-      // =====================================================
       // USER LOGIN
-      // =====================================================
-
       const response = await fetch(
-        "http://localhost:5000/api/users/login",
+        `${API_URL}/api/users/login`,
         {
           method: "POST",
           headers: {
@@ -138,34 +128,17 @@ function LoginPage() {
         return;
       }
 
-      // Remove previous admin login
       localStorage.removeItem("adminToken");
 
-      // Save USER JWT
-      localStorage.setItem(
-        "token",
-        data.token
-      );
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("loggedIn", "true");
+      localStorage.setItem("userRole", "user");
 
-      // Save login status
-      localStorage.setItem(
-        "loggedIn",
-        "true"
-      );
-
-      // Save role
-      localStorage.setItem(
-        "userRole",
-        "user"
-      );
-
-      // Save user profile
       localStorage.setItem(
         "villageConnectProfile",
         JSON.stringify(data.user)
       );
 
-      // Tell Navbar authentication changed
       window.dispatchEvent(
         new Event("villageConnectAuthChanged")
       );
@@ -175,15 +148,14 @@ function LoginPage() {
       navigate({
         to: "/profile",
       });
+
     } catch (error) {
-      console.error(
-        "Login error:",
-        error
-      );
+      console.error("Login error:", error);
 
       alert(
         "Cannot connect to the backend. Please make sure the backend is running."
       );
+
     } finally {
       setLoading(false);
     }
@@ -193,7 +165,6 @@ function LoginPage() {
     <PageLayout>
       <div className="mx-auto max-w-md px-4 py-10">
 
-        {/* PAGE HEADER */}
         <PageHeader
           title="Village Connect Login"
           subtitle="Login to access your account"
@@ -204,7 +175,6 @@ function LoginPage() {
           {/* USER / ADMIN SELECTION */}
           <div className="mb-6 grid grid-cols-2 gap-3">
 
-            {/* USER */}
             <button
               type="button"
               onClick={() => {
@@ -219,13 +189,9 @@ function LoginPage() {
               }
             >
               <User className="mx-auto mb-1 h-5 w-5" />
-
-              <span className="block">
-                User
-              </span>
+              <span className="block">User</span>
             </button>
 
-            {/* ADMIN */}
             <button
               type="button"
               onClick={() => {
@@ -240,23 +206,18 @@ function LoginPage() {
               }
             >
               <ShieldCheck className="mx-auto mb-1 h-5 w-5" />
-
-              <span className="block">
-                Admin
-              </span>
+              <span className="block">Admin</span>
             </button>
 
           </div>
 
           {/* EMAIL */}
           <div className="mb-5">
-
             <label
               htmlFor="login-email"
               className="mb-2 block font-medium"
             >
               <Mail className="mr-2 inline h-4 w-4" />
-
               {loginType === "admin"
                 ? "Admin Email"
                 : "Email"}
@@ -277,18 +238,15 @@ function LoginPage() {
               autoComplete="email"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
-
           </div>
 
           {/* PASSWORD */}
           <div className="mb-6">
-
             <label
               htmlFor="login-password"
               className="mb-2 block font-medium"
             >
               <Lock className="mr-2 inline h-4 w-4" />
-
               Password
             </label>
 
@@ -308,7 +266,6 @@ function LoginPage() {
               }}
               className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
-
           </div>
 
           {/* LOGIN BUTTON */}
@@ -331,7 +288,6 @@ function LoginPage() {
           {loginType === "user" && (
             <p className="mt-5 text-center text-gray-500">
               New user?{" "}
-
               <button
                 type="button"
                 className="font-semibold text-green-700 hover:underline"

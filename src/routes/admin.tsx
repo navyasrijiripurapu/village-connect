@@ -1,3 +1,4 @@
+
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -36,6 +37,12 @@ type Booking = {
 function AdminPage() {
   const navigate = useNavigate();
 
+  // Render backend URL
+  const API_URL = (
+    import.meta.env.VITE_API_URL ||
+    "https://village-connect-4.onrender.com"
+  ).replace(/\/$/, "");
+
   const [dashboard, setDashboard] =
     useState<DashboardData>({
       users: 0,
@@ -52,6 +59,7 @@ function AdminPage() {
   const [error, setError] = useState("");
   const [bookingError, setBookingError] = useState("");
 
+  // LOAD DASHBOARD
   const loadDashboard = async () => {
     setLoading(true);
     setError("");
@@ -66,7 +74,7 @@ function AdminPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/dashboard",
+        `${API_URL}/api/admin/dashboard`,
         {
           method: "GET",
           headers: {
@@ -119,6 +127,7 @@ function AdminPage() {
     }
   };
 
+  // LOAD BOOKINGS
   const loadBookings = async () => {
     setBookingsLoading(true);
     setBookingError("");
@@ -133,7 +142,7 @@ function AdminPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/bookings/admin/all",
+        `${API_URL}/api/bookings/admin/all`,
         {
           method: "GET",
           headers: {
@@ -195,6 +204,7 @@ function AdminPage() {
     }
   };
 
+  // LOAD ALL DATA
   const loadAllData = async () => {
     await Promise.all([
       loadDashboard(),
@@ -206,39 +216,23 @@ function AdminPage() {
     loadAllData();
   }, []);
 
+  // ADMIN LOGOUT
   const handleLogout = () => {
-    localStorage.removeItem(
-      "adminToken"
-    );
-
-    localStorage.removeItem(
-      "token"
-    );
-
-    localStorage.removeItem(
-      "loggedIn"
-    );
-
-    localStorage.removeItem(
-      "userRole"
-    );
-
-    localStorage.removeItem(
-      "villageConnectProfile"
-    );
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("token");
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("villageConnectProfile");
 
     window.dispatchEvent(
-      new Event(
-        "villageConnectAuthChanged"
-      )
+      new Event("villageConnectAuthChanged")
     );
 
     navigate({ to: "/login" });
   };
 
-  const getStatusClass = (
-    status: string
-  ) => {
+  // BOOKING STATUS COLORS
+  const getStatusClass = (status: string) => {
     switch (status) {
       case "Accepted":
         return "bg-green-100 text-green-700";
@@ -266,7 +260,7 @@ function AdminPage() {
           description="Manage and monitor Village Connect"
         />
 
-        {/* Header Actions */}
+        {/* HEADER ACTIONS */}
         <div className="flex justify-end gap-3 mt-6">
 
           <button
@@ -302,14 +296,14 @@ function AdminPage() {
 
         </div>
 
-        {/* Dashboard Error */}
+        {/* DASHBOARD ERROR */}
         {error && (
           <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
             {error}
           </div>
         )}
 
-        {/* Dashboard Cards */}
+        {/* DASHBOARD CARDS */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
 
           {/* USERS */}
@@ -493,73 +487,61 @@ function AdminPage() {
 
                 <tbody>
 
-                  {bookings.map(
-                    (booking) => (
-                      <tr
-                        key={booking._id}
-                        className="border-b border-gray-100 hover:bg-gray-50"
-                      >
+                  {bookings.map((booking) => (
+                    <tr
+                      key={booking._id}
+                      className="border-b border-gray-100 hover:bg-gray-50"
+                    >
 
-                        <td className="px-5 py-4 font-medium text-gray-900">
-                          {booking.farmerName ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 font-medium text-gray-900">
+                        {booking.farmerName || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 text-gray-700">
-                          {booking.resourceName ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 text-gray-700">
+                        {booking.resourceName || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 text-gray-700">
-                          {booking.ownerName ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 text-gray-700">
+                        {booking.ownerName || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 text-gray-700">
-                          {booking.phone ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 text-gray-700">
+                        {booking.phone || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 text-gray-700">
-                          {booking.village ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 text-gray-700">
+                        {booking.village || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 text-gray-700">
-                          {booking.bookingDate ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 text-gray-700">
+                        {booking.bookingDate || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 text-gray-700">
-                          {booking.bookingTime ||
-                            "—"}
-                        </td>
+                      <td className="px-5 py-4 text-gray-700">
+                        {booking.bookingTime || "—"}
+                      </td>
 
-                        <td className="px-5 py-4 font-medium text-gray-900">
-                          ₹
-                          {Number(
-                            booking.price || 0
-                          ).toLocaleString(
-                            "en-IN"
-                          )}
-                        </td>
+                      <td className="px-5 py-4 font-medium text-gray-900">
+                        ₹
+                        {Number(
+                          booking.price || 0
+                        ).toLocaleString("en-IN")}
+                      </td>
 
-                        <td className="px-5 py-4">
+                      <td className="px-5 py-4">
 
-                          <span
-                            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(
-                              booking.status
-                            )}`}
-                          >
-                            {booking.status ||
-                              "Pending"}
-                          </span>
+                        <span
+                          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${getStatusClass(
+                            booking.status
+                          )}`}
+                        >
+                          {booking.status || "Pending"}
+                        </span>
 
-                        </td>
+                      </td>
 
-                      </tr>
-                    )
-                  )}
+                    </tr>
+                  ))}
 
                 </tbody>
 
@@ -570,7 +552,7 @@ function AdminPage() {
 
         </div>
 
-        {/* Admin Information */}
+        {/* ADMIN INFORMATION */}
         <div className="bg-white rounded-2xl shadow-md p-6 mt-8 border border-gray-100">
 
           <div className="flex items-center gap-3">
