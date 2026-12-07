@@ -1,3 +1,4 @@
+
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -13,6 +14,11 @@ import {
   PageHeader,
 } from "@/components/PageLayout";
 import { VILLAGES } from "@/lib/data";
+
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://village-connect-4.onrender.com"
+).replace(/\/$/, "");
 
 export const Route = createFileRoute("/add-resource")({
   component: AddResourcePage,
@@ -43,10 +49,7 @@ function AddResourcePage() {
     if (!token) {
       alert("Please login first before adding a resource.");
 
-      navigate({
-        to: "/login",
-      });
-
+      navigate({ to: "/login" });
       return;
     }
 
@@ -81,15 +84,13 @@ function AddResourcePage() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/resources",
+        `${API_URL}/api/resources`,
         {
           method: "POST",
-
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-
           body: JSON.stringify({
             resourceName: resourceName.trim(),
             category,
@@ -123,9 +124,7 @@ function AddResourcePage() {
       setPhone("");
       setAvailable(true);
 
-      navigate({
-        to: "/resources",
-      });
+      navigate({ to: "/resources" });
     } catch (error) {
       console.error("Add resource error:", error);
 
@@ -159,9 +158,7 @@ function AddResourcePage() {
             <input
               type="text"
               value={resourceName}
-              onChange={(e) =>
-                setResourceName(e.target.value)
-              }
+              onChange={(e) => setResourceName(e.target.value)}
               placeholder="Example: Mahindra Tractor"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
@@ -175,42 +172,19 @@ function AddResourcePage() {
 
             <select
               value={category}
-              onChange={(e) =>
-                setCategory(e.target.value)
-              }
+              onChange={(e) => setCategory(e.target.value)}
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             >
-              <option value="">
-                Select resource category
-              </option>
-
-              <option value="Tractor">
-                Tractor
-              </option>
-
-              <option value="Rotavator">
-                Rotavator
-              </option>
-
-              <option value="Water Tanker">
-                Water Tanker
-              </option>
-
-              <option value="Spray Machine">
-                Spray Machine
-              </option>
-
+              <option value="">Select resource category</option>
+              <option value="Tractor">Tractor</option>
+              <option value="Rotavator">Rotavator</option>
+              <option value="Water Tanker">Water Tanker</option>
+              <option value="Spray Machine">Spray Machine</option>
               <option value="Borewell Drilling Machine">
                 Borewell Drilling Machine
               </option>
-
-              <option value="Skilled Labor">
-                Skilled Labor
-              </option>
-
-              <option value="Harvester">
-                Harvester
-              </option>
+              <option value="Skilled Labor">Skilled Labor</option>
+              <option value="Harvester">Harvester</option>
             </select>
           </div>
 
@@ -223,9 +197,7 @@ function AddResourcePage() {
 
             <textarea
               value={description}
-              onChange={(e) =>
-                setDescription(e.target.value)
-              }
+              onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe your resource..."
               rows={4}
               className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
@@ -250,9 +222,7 @@ function AddResourcePage() {
               }}
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             >
-              <option value="">
-                Select your village
-              </option>
+              <option value="">Select your village</option>
 
               {VILLAGES.map((v) => (
                 <option key={v} value={v}>
@@ -271,16 +241,13 @@ function AddResourcePage() {
                 <input
                   type="text"
                   value={manualVillage}
-                  onChange={(e) =>
-                    setManualVillage(e.target.value)
-                  }
+                  onChange={(e) => setManualVillage(e.target.value)}
                   placeholder="Enter your village name"
                   className="w-full rounded-lg border border-green-600 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
                 />
 
                 <p className="mt-1 text-xs text-gray-500">
-                  Enter your village name if it is not
-                  available in the list.
+                  Enter your village name if it is not available in the list.
                 </p>
               </div>
             )}
@@ -298,9 +265,7 @@ function AddResourcePage() {
                 type="number"
                 min="0"
                 value={price}
-                onChange={(e) =>
-                  setPrice(e.target.value)
-                }
+                onChange={(e) => setPrice(e.target.value)}
                 placeholder="Enter price"
                 className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               />
@@ -313,22 +278,12 @@ function AddResourcePage() {
 
               <select
                 value={priceUnit}
-                onChange={(e) =>
-                  setPriceUnit(e.target.value)
-                }
+                onChange={(e) => setPriceUnit(e.target.value)}
                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
               >
-                <option value="Hour">
-                  Per Hour
-                </option>
-
-                <option value="Day">
-                  Per Day
-                </option>
-
-                <option value="Work">
-                  Per Work
-                </option>
+                <option value="Hour">Per Hour</option>
+                <option value="Day">Per Day</option>
+                <option value="Work">Per Work</option>
               </select>
             </div>
           </div>
@@ -343,9 +298,7 @@ function AddResourcePage() {
             <input
               type="tel"
               value={phone}
-              onChange={(e) =>
-                setPhone(e.target.value)
-              }
+              onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter contact number"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
             />
@@ -357,9 +310,7 @@ function AddResourcePage() {
               <input
                 type="checkbox"
                 checked={available}
-                onChange={(e) =>
-                  setAvailable(e.target.checked)
-                }
+                onChange={(e) => setAvailable(e.target.checked)}
                 className="h-5 w-5 accent-green-700"
               />
 
@@ -369,8 +320,7 @@ function AddResourcePage() {
                 </p>
 
                 <p className="text-sm text-gray-500">
-                  People can request this resource when
-                  it is available.
+                  People can request this resource when it is available.
                 </p>
               </div>
             </label>

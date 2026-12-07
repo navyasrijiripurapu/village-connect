@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -15,6 +16,11 @@ import {
   PageLayout,
   PageHeader,
 } from "@/components/PageLayout";
+
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://village-connect-4.onrender.com"
+).replace(/\/$/, "");
 
 export const Route = createFileRoute("/owner-bookings")({
   component: OwnerBookingsPage,
@@ -56,7 +62,7 @@ function OwnerBookingsPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/bookings/owner",
+        `${API_URL}/api/bookings/owner`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -80,9 +86,7 @@ function OwnerBookingsPage() {
         error
       );
 
-      alert(
-        "Failed to load resource requests."
-      );
+      alert("Failed to load resource requests.");
     } finally {
       setLoading(false);
     }
@@ -107,7 +111,7 @@ function OwnerBookingsPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/owner/${bookingId}/${action}`,
+        `${API_URL}/api/bookings/owner/${bookingId}/${action}`,
         {
           method: "PUT",
           headers: {
@@ -155,7 +159,6 @@ function OwnerBookingsPage() {
   return (
     <PageLayout>
       <div className="mx-auto max-w-5xl px-4 py-10">
-
         <PageHeader
           title="Resource Requests"
           description="See who has requested your resources and manage their requests."
@@ -163,18 +166,15 @@ function OwnerBookingsPage() {
 
         {/* SUMMARY */}
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-
           <div className="rounded-xl border bg-white p-5 shadow-sm">
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-yellow-100 p-3">
                 <Clock className="h-6 w-6 text-yellow-700" />
               </div>
-
               <div>
                 <p className="text-sm text-gray-500">
                   Pending Requests
                 </p>
-
                 <p className="text-2xl font-bold">
                   {pendingCount}
                 </p>
@@ -187,18 +187,15 @@ function OwnerBookingsPage() {
               <div className="rounded-lg bg-green-100 p-3">
                 <Check className="h-6 w-6 text-green-700" />
               </div>
-
               <div>
                 <p className="text-sm text-gray-500">
                   Accepted
                 </p>
-
                 <p className="text-2xl font-bold">
                   {
                     bookings.filter(
                       (booking) =>
-                        booking.status ===
-                        "Accepted"
+                        booking.status === "Accepted"
                     ).length
                   }
                 </p>
@@ -211,25 +208,21 @@ function OwnerBookingsPage() {
               <div className="rounded-lg bg-red-100 p-3">
                 <X className="h-6 w-6 text-red-700" />
               </div>
-
               <div>
                 <p className="text-sm text-gray-500">
                   Rejected
                 </p>
-
                 <p className="text-2xl font-bold">
                   {
                     bookings.filter(
                       (booking) =>
-                        booking.status ===
-                        "Rejected"
+                        booking.status === "Rejected"
                     ).length
                   }
                 </p>
               </div>
             </div>
           </div>
-
         </div>
 
         {/* LOADING */}
@@ -244,40 +237,31 @@ function OwnerBookingsPage() {
         {/* EMPTY */}
         {!loading && bookings.length === 0 && (
           <div className="mt-8 rounded-2xl border bg-white p-10 text-center">
-
             <ClipboardList className="mx-auto mb-4 h-12 w-12 text-gray-400" />
-
             <h2 className="text-xl font-bold">
               No resource requests yet
             </h2>
-
             <p className="mt-2 text-gray-500">
-              When someone requests one of
-              your resources, the request will
-              appear here.
+              When someone requests one of your
+              resources, the request will appear here.
             </p>
-
           </div>
         )}
 
         {/* REQUESTS */}
         {!loading && bookings.length > 0 && (
           <div className="mt-8 space-y-5">
-
             {bookings.map((booking) => (
               <div
                 key={booking._id}
                 className="rounded-2xl border bg-white p-6 shadow-sm"
               >
-
                 {/* HEADER */}
                 <div className="flex flex-col justify-between gap-3 border-b pb-5 sm:flex-row sm:items-center">
-
                   <div>
                     <p className="text-sm text-gray-500">
                       Resource requested
                     </p>
-
                     <h2 className="text-xl font-bold">
                       {booking.resourceName}
                     </h2>
@@ -285,34 +269,27 @@ function OwnerBookingsPage() {
 
                   <span
                     className={`w-fit rounded-full px-4 py-1.5 text-sm font-semibold ${
-                      booking.status ===
-                      "Pending"
+                      booking.status === "Pending"
                         ? "bg-yellow-100 text-yellow-800"
-                        : booking.status ===
-                          "Accepted"
+                        : booking.status === "Accepted"
                         ? "bg-green-100 text-green-800"
-                        : booking.status ===
-                          "Rejected"
+                        : booking.status === "Rejected"
                         ? "bg-red-100 text-red-800"
                         : "bg-gray-100 text-gray-700"
                     }`}
                   >
                     {booking.status}
                   </span>
-
                 </div>
 
                 {/* DETAILS */}
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
-
                   <div className="flex gap-3">
                     <User className="mt-1 h-5 w-5 text-green-700" />
-
                     <div>
                       <p className="text-xs text-gray-500">
                         Requested by
                       </p>
-
                       <p className="font-semibold">
                         {booking.farmerName}
                       </p>
@@ -321,12 +298,10 @@ function OwnerBookingsPage() {
 
                   <div className="flex gap-3">
                     <Phone className="mt-1 h-5 w-5 text-green-700" />
-
                     <div>
                       <p className="text-xs text-gray-500">
                         Contact
                       </p>
-
                       <p className="font-semibold">
                         {booking.phone}
                       </p>
@@ -335,12 +310,10 @@ function OwnerBookingsPage() {
 
                   <div className="flex gap-3">
                     <MapPin className="mt-1 h-5 w-5 text-green-700" />
-
                     <div>
                       <p className="text-xs text-gray-500">
                         Village
                       </p>
-
                       <p className="font-semibold">
                         {booking.village}
                       </p>
@@ -349,12 +322,10 @@ function OwnerBookingsPage() {
 
                   <div className="flex gap-3">
                     <Calendar className="mt-1 h-5 w-5 text-green-700" />
-
                     <div>
                       <p className="text-xs text-gray-500">
                         Booking date
                       </p>
-
                       <p className="font-semibold">
                         {booking.bookingDate}
                       </p>
@@ -363,12 +334,10 @@ function OwnerBookingsPage() {
 
                   <div className="flex gap-3">
                     <Clock className="mt-1 h-5 w-5 text-green-700" />
-
                     <div>
                       <p className="text-xs text-gray-500">
                         Booking time
                       </p>
-
                       <p className="font-semibold">
                         {booking.bookingTime}
                       </p>
@@ -377,29 +346,24 @@ function OwnerBookingsPage() {
 
                   <div className="flex gap-3">
                     <IndianRupee className="mt-1 h-5 w-5 text-green-700" />
-
                     <div>
                       <p className="text-xs text-gray-500">
                         Price
                       </p>
-
                       <p className="font-semibold">
                         ₹{booking.price}
                       </p>
                     </div>
                   </div>
-
                 </div>
 
                 {/* ACTIONS */}
                 {booking.status === "Pending" && (
                   <div className="mt-6 flex flex-col gap-3 border-t pt-5 sm:flex-row">
-
                     <button
                       type="button"
                       disabled={
-                        processingId ===
-                        booking._id
+                        processingId === booking._id
                       }
                       onClick={() =>
                         handleRequest(
@@ -410,9 +374,7 @@ function OwnerBookingsPage() {
                       className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-green-700 px-4 py-3 font-semibold text-white hover:bg-green-800 disabled:opacity-50"
                     >
                       <Check className="h-5 w-5" />
-
-                      {processingId ===
-                      booking._id
+                      {processingId === booking._id
                         ? "Processing..."
                         : "Accept Request"}
                     </button>
@@ -420,8 +382,7 @@ function OwnerBookingsPage() {
                     <button
                       type="button"
                       disabled={
-                        processingId ===
-                        booking._id
+                        processingId === booking._id
                       }
                       onClick={() =>
                         handleRequest(
@@ -432,19 +393,14 @@ function OwnerBookingsPage() {
                       className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-red-300 px-4 py-3 font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
                     >
                       <X className="h-5 w-5" />
-
                       Reject Request
                     </button>
-
                   </div>
                 )}
-
               </div>
             ))}
-
           </div>
         )}
-
       </div>
     </PageLayout>
   );

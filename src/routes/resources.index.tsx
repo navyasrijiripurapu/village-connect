@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -14,6 +15,11 @@ import {
   CATEGORIES,
   VILLAGES,
 } from "@/lib/data";
+
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://village-connect-4.onrender.com"
+).replace(/\/$/, "");
 
 export const Route = createFileRoute("/resources/")({
   head: () => ({
@@ -121,7 +127,7 @@ function ResourcesPage() {
         setError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/resources"
+          `${API_URL}/api/resources`
         );
 
         const data =
@@ -202,7 +208,7 @@ function ResourcesPage() {
         );
 
         setError(
-          "Unable to load resources. Please make sure the backend is running."
+          "Unable to load resources. Please check the backend connection."
         );
       } finally {
         setLoading(false);

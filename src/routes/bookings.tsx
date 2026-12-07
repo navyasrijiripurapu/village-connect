@@ -1,3 +1,4 @@
+
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -14,6 +15,11 @@ import {
   PageLayout,
   PageHeader,
 } from "@/components/PageLayout";
+
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://village-connect-4.onrender.com"
+).replace(/\/$/, "");
 
 export const Route = createFileRoute("/bookings")({
   component: BookingsPage,
@@ -54,7 +60,7 @@ function BookingsPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/bookings/my",
+        `${API_URL}/api/bookings/my`,
         {
           method: "GET",
           headers: {

@@ -1,3 +1,4 @@
+
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -9,6 +10,11 @@ import {
   UserPlus,
 } from "lucide-react";
 import { PageLayout, PageHeader } from "@/components/PageLayout";
+
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://village-connect-4.onrender.com"
+).replace(/\/$/, "");
 
 export const Route = createFileRoute("/register")({
   component: RegisterPage,
@@ -62,7 +68,7 @@ function RegisterPage() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/users/register",
+        `${API_URL}/api/users/register`,
         {
           method: "POST",
           headers: {
@@ -88,36 +94,15 @@ function RegisterPage() {
         return;
       }
 
-      /*
-       * Save the token returned by the backend.
-       */
-      localStorage.setItem(
-        "token",
-        data.token
-      );
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("loggedIn", "true");
+      localStorage.setItem("userRole", "user");
 
-      localStorage.setItem(
-        "loggedIn",
-        "true"
-      );
-
-      localStorage.setItem(
-        "userRole",
-        "user"
-      );
-
-      /*
-       * Save profile information for the frontend.
-       */
       localStorage.setItem(
         "villageConnectProfile",
         JSON.stringify(data.user)
       );
 
-      /*
-       * Keep this for compatibility with
-       * any old frontend code.
-       */
       localStorage.setItem(
         "villageConnectUser",
         JSON.stringify({
@@ -138,10 +123,7 @@ function RegisterPage() {
         to: "/profile",
       });
     } catch (error) {
-      console.error(
-        "Registration error:",
-        error
-      );
+      console.error("Registration error:", error);
 
       alert(
         "Cannot connect to the backend. Please make sure the backend is running."
@@ -169,13 +151,10 @@ function RegisterPage() {
               <User className="mr-2 inline h-4 w-4" />
               Full Name
             </label>
-
             <input
               type="text"
               value={name}
-              onChange={(e) =>
-                setName(e.target.value)
-              }
+              onChange={(e) => setName(e.target.value)}
               placeholder="Enter your full name"
               className="w-full rounded-lg border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
             />
@@ -187,13 +166,10 @@ function RegisterPage() {
               <Mail className="mr-2 inline h-4 w-4" />
               Email
             </label>
-
             <input
               type="email"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               className="w-full rounded-lg border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
             />
@@ -205,13 +181,10 @@ function RegisterPage() {
               <Phone className="mr-2 inline h-4 w-4" />
               Phone Number
             </label>
-
             <input
               type="tel"
               value={phone}
-              onChange={(e) =>
-                setPhone(e.target.value)
-              }
+              onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter your phone number"
               className="w-full rounded-lg border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
             />
@@ -223,13 +196,10 @@ function RegisterPage() {
               <MapPin className="mr-2 inline h-4 w-4" />
               Village
             </label>
-
             <input
               type="text"
               value={village}
-              onChange={(e) =>
-                setVillage(e.target.value)
-              }
+              onChange={(e) => setVillage(e.target.value)}
               placeholder="Enter your village"
               className="w-full rounded-lg border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
             />
@@ -241,13 +211,10 @@ function RegisterPage() {
               <Lock className="mr-2 inline h-4 w-4" />
               Password
             </label>
-
             <input
               type="password"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a password"
               className="w-full rounded-lg border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
             />
@@ -259,15 +226,10 @@ function RegisterPage() {
               <Lock className="mr-2 inline h-4 w-4" />
               Confirm Password
             </label>
-
             <input
               type="password"
               value={confirmPassword}
-              onChange={(e) =>
-                setConfirmPassword(
-                  e.target.value
-                )
-              }
+              onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm your password"
               className="w-full rounded-lg border border-input bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-primary"
             />
@@ -280,10 +242,7 @@ function RegisterPage() {
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-bold text-primary-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <UserPlus className="h-5 w-5" />
-
-            {loading
-              ? "Creating Account..."
-              : "Create Account"}
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
 
           {/* Login */}
@@ -291,11 +250,7 @@ function RegisterPage() {
             Already have an account?{" "}
             <button
               type="button"
-              onClick={() =>
-                navigate({
-                  to: "/login",
-                })
-              }
+              onClick={() => navigate({ to: "/login" })}
               className="font-semibold text-primary hover:underline"
             >
               Login
